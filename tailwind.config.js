@@ -1,0 +1,57 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        surface: '#101415',
+        'surface-dim': '#101415',
+        'surface-bright': '#363a3b',
+        'surface-container-lowest': '#0b0f10',
+        'surface-container-low': '#191c1e',
+        'surface-container': '#1d2022',
+        'surface-container-high': '#272a2c',
+        'surface-container-highest': '#323537',
+        primary: '#c2c6db',
+        'primary-container': '#0a0f1e',
+        'on-primary': '#2b3040',
+        'on-primary-container': '#777b8e',
+        secondary: '#adc6ff',
+        'secondary-container': '#4b8eff',
+        'on-secondary-container': '#00285c',
+        tertiary: '#4ae183',
+        'tertiary-fixed': '#6bfe9c',
+        'tertiary-container': '#001406',
+        'on-surface': '#e0e3e5',
+        'on-surface-variant': '#c7c6cd',
+        outline: '#909097',
+        'outline-variant': '#46464c',
+      },
+      fontFamily: {
+        display: ['Geist', 'sans-serif'],
+        headline: ['Geist', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        label: ['Geist', 'sans-serif'],
+      },
+      maxWidth: {
+        'container-max': '1440px',
+      },
+      spacing: {
+        'margin-desktop': '64px',
+        'margin-mobile': '20px',
+        'section-gap': '80px',
+        gutter: '24px',
+      },
+      borderRadius: {
+        DEFAULT: '0.5rem',
+        sm: '0.25rem',
+        md: '0.75rem',
+        lg: '1rem',
+        xl: '1.5rem',
+        full: '9999px',
+      },
+    },
+  },
+  plugins: [],
+};
