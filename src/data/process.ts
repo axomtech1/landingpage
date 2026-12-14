@@ -23,7 +23,7 @@ export const ENGAGEMENT_PROCESS: ProcessMilestone[] = [
     step: '04',
     title: 'Build',
     tagline: 'Secure Engineering',
-    description: 'High-speed, modular development with rigorous data security and role controls.',
+    description: 'We build and test the software, including access controls for each role.',
   },
   {
     step: '05',
@@ -35,6 +35,6 @@ export const ENGAGEMENT_PROCESS: ProcessMilestone[] = [
     step: '06',
     title: 'Support',
     tagline: 'Ongoing Evolution',
-    description: 'Proactive support, continuous security patches, and regular feature updates.',
+    description: 'We help your team resolve issues and plan updates.',
   },
 ];

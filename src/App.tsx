@@ -1,103 +1,81 @@
-import React, { useState } from 'react';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { TrustStrip } from './components/sections/TrustStrip';
-import { EducationERP } from './components/sections/EducationERP';
-import { ServicesGrid } from './components/sections/ServicesGrid';
-import { WhyAxomTech } from './components/sections/WhyAxomTech';
-import { Process } from './components/sections/Process';
-import { Team } from './components/sections/Team';
-import { ContactSection } from './components/sections/ContactSection';
-import { ContactModal } from './components/ui/ContactModal';
-import { Toast } from './components/ui/Toast';
-import { MetaTags } from './components/seo/MetaTags';
-import { ServiceInterest } from './types/lead';
-import { scrollToSection } from './lib/utils';
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Menu, X, ArrowUp, MapPin, Phone } from 'lucide-react'
+import { TEAM_MEMBERS } from './data/team'
+import { EDUCATION_CATEGORIES } from './data/products'
+import { BlueWave, Offerings, Company } from './Showcase'
+import { Inquiry } from './Inquiry'
 
-export const App: React.FC = () => {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalDefaultInterest, setModalDefaultInterest] = useState<ServiceInterest>('education-erp');
-  const [toastOpen, setToastOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
-
-  const handleOpenDemoModal = (_modules?: string[]) => {
-    setModalDefaultInterest('education-erp');
-    setModalOpen(true);
-  };
-
-  const handleSelectService = (service: ServiceInterest) => {
-    setModalDefaultInterest(service);
-    setModalOpen(true);
-  };
-
-  const handleSuccessFeedback = (msg: string) => {
-    setToastMessage(msg);
-    setToastOpen(true);
-  };
-
-  return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col selection:bg-secondary-container selection:text-on-secondary-container font-body">
-      <MetaTags />
-
-      {/* ============================================================ */}
-      {/* AXOM TECH — HEADER NAVIGATION                                */}
-      {/* ============================================================ */}
-      <Navbar />
-
-      {/* ============================================================ */}
-      {/* AXOM TECH — MAIN LANDING PAGE CONTENT                         */}
-      {/* ============================================================ */}
-      <main className="flex-grow">
-        {/* 01. Hero Section */}
-        <Hero
-          onRequestDemo={() => handleOpenDemoModal()}
-          onTalkToUs={() => scrollToSection('contact')}
-        />
-
-        {/* 02. Trust Pillars Strip */}
-        <TrustStrip />
-
-        {/* 03. Flagship Education CRM/ERP Product Showcase */}
-        <EducationERP onRequestDemo={handleOpenDemoModal} />
-
-        {/* 04. Digital Engineering Services Grid */}
-        <ServicesGrid onSelectService={handleSelectService} />
-
-        {/* 05. Why Us / Institutional Advantages */}
-        <WhyAxomTech />
-
-        {/* 06. 6-Phase Engagement Lifecycle */}
-        <Process />
-
-        {/* 07. Engineering & Leadership Team */}
-        <Team />
-
-        {/* 08. In-Page Lead Generation & Contact */}
-        <ContactSection onSuccess={handleSuccessFeedback} />
-      </main>
-
-      {/* ============================================================ */}
-      {/* AXOM TECH — BRAND FOOTER                                     */}
-      {/* ============================================================ */}
-      <Footer onRequestDemo={() => handleOpenDemoModal()} />
-
-      {/* Contact & Demo Request Modal */}
-      <ContactModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        defaultInterest={modalDefaultInterest}
-        onSuccess={handleSuccessFeedback}
-      />
-
-      {/* Feedback Toast */}
-      <Toast
-        isOpen={toastOpen}
-        message={toastMessage}
-        onClose={() => setToastOpen(false)}
-      />
+const isContact = ['/contact','/contact/','/contact/index.html'].includes(location.pathname)
+const links = [
+  ['products','Products'], ['services','Services'],
+  ['why-us','About'], ['process','Process'], ...(TEAM_MEMBERS.length ? [['team','Team']] : [])
+]
+function Logo(){
+  return <a className="logo" href={isContact?"/#hero":"#hero"} aria-label="AxomTech home"><span><img width="1592" height="988" src="/assets/axomtech-logo.png" alt="AxomTech — We Code Your Vision"/></span></a>
+}
+function SiteLinks({header=false}:{header?:boolean}){
+  return <>
+    {links.map(([id,name])=><a key={id} href={(isContact?'/':'')+'#'+id}>{name}</a>)}
+    <a aria-current={header && isContact ? 'page' : undefined} href="/contact">Contact</a>
+  </>
+}
+function Nav(){
+  const [open,setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  return <header onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}}
+    onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+    <div className="wrap bar" onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>
+      <Logo/>
+      <button className="menu" ref={toggle} aria-expanded={open} aria-controls="links" aria-label="Navigation menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+      <nav id="links" className={open?'open':''}><SiteLinks header/></nav>
     </div>
-  );
-};
-
-export default App;
+  </header>
+}
+export default function App(){
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [interest,setInterest] = useState('')
+  useEffect(()=>{
+    if(interest && !dialog.current?.open) dialog.current?.showModal()
+  },[interest])
+  const [selected,setSelected] = useState(['admissions','students','attendance','fees','online-pay','exams','sms-alerts'])
+  const modules = EDUCATION_CATEGORIES.flatMap(c=>c.modules).filter(m=>selected.includes(m.id)).map(m=>m.name)
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <Nav/>
+    <main id="main">
+      {!isContact && <><section id="hero" className="wrap hero">
+        <div className="intro">
+          <div className="eyebrow">Technology company · Assam, India</div>
+          <h1>Software for education <em>&amp; enterprise.</em></h1>
+          <BlueWave hero/>
+          <p>We build modular ERP &amp; CRM for educational institutions and custom digital products for businesses.</p>
+        </div>
+      </section>
+      <Offerings selected={selected} setSelected={setSelected} inquire={setInterest}/>
+      <Company/></>}
+      <section id="contact" className={isContact ? "band contact-page" : "band"}><div className="wrap duo">
+        <div>{isContact ? <>
+            <div className="eyebrow"><span/>AxomTech</div>
+            <h1>Contact <em>Us</em></h1>
+          </> : <><div className="eyebrow">Contact</div><h2>Let’s talk.</h2></>}
+          <p>Request an education platform demo or tell us about your next project.</p>
+          <a className="email" href="mailto:contact@axomtech.co.in"><span>Email : contact@axomtech.co.in</span> <ArrowUpRight/></a>
+          <address className="flex flex-col items-start gap-2 not-italic">
+            <a href="tel:+919678632898"><Phone size={18} aria-hidden="true"/>+91 96786 32898</a>
+            <span className="flex items-center gap-2"><MapPin size={18} aria-hidden="true"/>Mangaldai Town, Assam, India</span>
+          </address>
+        </div>
+        <Inquiry modules={isContact ? [] : modules} initial="education-erp" standalone={isContact}/>
+      </div></section>
+    </main>
+    <footer><div className="wrap"><div className="bar"><Logo/><SiteLinks/><a href="#main" aria-label="Back to top"><ArrowUp/></a></div>
+      <div className="bar"><small>© {new Date().getFullYear()} AxomTech</small><a href="mailto:contact@axomtech.co.in">contact@axomtech.co.in</a></div>
+    </div></footer>
+    {interest && <dialog ref={dialog} aria-labelledby="title" onClose={()=>setInterest('')} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+      <div className="sheet">
+        <button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X/></button>
+        <Inquiry key={interest} initial={interest} modules={modules} modal/>
+      </div>
+    </dialog>}
+  </>
+}

@@ -1,0 +1,53 @@
+.concept{
+  position:relative;
+  isolation:isolate;
+  width:min(100%,max(570px,89svh),840px);
+  justify-self:center;
+  align-self:center;
+  pointer-events:none;
+}
+.concept svg{display:block;width:100%;height:auto}
+.concept::before,.concept::after{content:"";position:absolute;inset:0;z-index:-1}
+.concept-glass::before{
+  background:radial-gradient(ellipse closest-side,#b9e4ff 0%,#e6f3ff 62%,transparent);
+}
+.concept-glass::after{
+  inset:86% 11% 0;
+  background:radial-gradient(ellipse,#12479942,transparent 69%);
+  filter:blur(6px);
+}
+.concept-glass .concept-symbol{animation:levitate 6s ease-in-out infinite}
+.concept-glass .concept-face{
+  filter:drop-shadow(0 2px 0 #c4f7ff) drop-shadow(0 4px 0 #307deb) drop-shadow(0 6px 0 #032770) drop-shadow(0 17px 14px #134da12e);
+}
+.concept-minimal::before{
+  inset:0 0 0 -18%;
+  background:radial-gradient(ellipse closest-side,#d9ebff,transparent);
+  transform:skewY(-14deg) scaleY(.72);
+}
+.concept-minimal svg{animation:logo-arrive .8s cubic-bezier(.22,.7,.27,1) both}
+.concept-motion::before{
+  background:radial-gradient(ellipse closest-side,#b8deff,#e6f5ff 72%,transparent);
+}
+.concept-motion .concept-face{
+  filter:drop-shadow(0 3px 0 #46dcff) drop-shadow(0 5px 0 #003eb5) drop-shadow(0 12px 15px #005bea45);
+}
+.light-streak{stroke-dasharray:85 860;animation:streak 4s linear infinite;filter:drop-shadow(0 0 5px #16cbff)}
+.spark{animation:spark 3.4s ease-in-out infinite;opacity:.65}
+@keyframes levitate{0%,100%{transform:translateY(4px)}50%{transform:translateY(-10px)}}
+@keyframes logo-arrive{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes streak{from{stroke-dashoffset:95}to{stroke-dashoffset:-850}}
+@keyframes spark{0%,100%{opacity:.25}50%{opacity:1;transform:translateY(-11px)}}
+@media(max-width:960px){
+  .concept{width:100%}
+}
+@media(max-width:740px){
+  .concept{width:min(100%,max(305px,48svh),500px);margin:auto}
+  .concept-glass::after{filter:blur(3px)}
+  .concept-minimal::before{inset:0}
+  .concept-motion .light-streak{stroke-width:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept .light-streak{display:none}
+  .concept *{animation:none!important}
+}
