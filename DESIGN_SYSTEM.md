@@ -4,7 +4,7 @@ Both divisions share a single page, level-two headings, navigation weight and di
 
 ## Identity and artwork
 
-Use the supplied public/assets/axomtech-logo.png unchanged, including the “We Code Your Vision” tagline. The header and footer frame its transparent margins with CSS. The footer displays the mark in white. The favicon frames the A from the same PNG. Social previews and organization metadata use the complete logo.
+Use the supplied public/assets/axomtech-logo.png unchanged, including the “We Code Your Vision” tagline. The header and footer frame its transparent margins with CSS. The footer displays the mark in white. The favicon uses a simplified vector version of the A. Social previews use the 1200 × 630 banner at public/assets/axomtech-social.png. Organization metadata uses the complete logo.
 
 ## Color and type
 

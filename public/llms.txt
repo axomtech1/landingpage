@@ -1,0 +1,19 @@
+# AxomTech
+
+> AxomTech is a technology company in Mangaldai Town, Assam, India. It builds modular ERP and CRM software for educational institutions and custom digital products for businesses.
+
+## Products and services
+
+- [Education ERP & CRM](https://axomtech.co.in/#products) — Explore 15 modules for schools, colleges and universities.
+- [Digital Engineering](https://axomtech.co.in/#services) — Websites, mobile apps, enterprise software, interface design, cloud migration and integration.
+
+## Company and inquiries
+
+- [About AxomTech](https://axomtech.co.in/#why-us) — Local expertise, modular software and support.
+- [Our process](https://axomtech.co.in/#process) — From discovery through deployment and support.
+- [Contact](https://axomtech.co.in/contact) — Request a demo or discuss a project. Email contact@axomtech.co.in or call +91 96786 32898.
+
+## Optional
+
+- [Detailed product and service guide](https://axomtech.co.in/llms-full.txt)
+- [XML sitemap](https://axomtech.co.in/sitemap.xml)

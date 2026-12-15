@@ -1,0 +1,64 @@
+# AxomTech
+
+> AxomTech builds software for education and enterprise. The company is based in Mangaldai Town, Assam, India.
+
+[AxomTech homepage](https://axomtech.co.in/)
+
+## Education ERP & CRM
+
+Schools, colleges and universities can choose from 15 modules across five categories. The [product selector](https://axomtech.co.in/#products) lets visitors select modules to include in a demo request.
+
+### Administration
+
+- Admissions & Enrollment — Collect inquiries, prepare merit lists, verify documents and enroll students.
+- Student 360° Profiles — Maintain academic records, emergency contacts and identity verification history.
+- Smart Attendance — Record attendance using an app, biometrics or RFID and notify guardians.
+- Staff & Faculty Management — Manage staff records, workloads, payroll and leave.
+
+### Academics
+
+- Exams & Hall Tickets — Prepare exam schedules, seating plans, admit cards and invigilation rosters.
+- Grading & Report Cards — Configure grading rules and issue digital report cards.
+- Timetable Scheduler — Schedule classes and assign substitute teachers.
+
+### Finance & Fees
+
+- Automated Fee Management — Set up fee categories, installments and fines.
+- Online Payment Gateway — Accept UPI, card and net banking payments and generate receipts.
+- Cashbook & Ledgers — Track daily collections and outstanding balances and export records to Tally or Excel.
+
+### Communication
+
+- WhatsApp & SMS Alerts — Send fee reminders, attendance notices and circulars.
+- Parent / Guardian Portal — View student progress, attendance and receipts.
+- Website Integration — Publish school notices and circulars on the institution's website.
+
+### Analytics
+
+- Executive Dashboard — Monitor enrollment, cash flow and attendance.
+- Compliance & Audit Reports — Export reports for compliance reviews and audits.
+
+## Digital Engineering
+
+AxomTech offers six [digital engineering services](https://axomtech.co.in/#services) for institutions and businesses.
+
+- Web Platforms & Portals — Institutional portals, corporate websites, custom web applications and landing pages.
+- Mobile App Engineering — Cross-platform iOS and Android apps for students, staff and clients.
+- Custom Enterprise Software — Software tailored to an organization's workflows.
+- UI/UX Design Systems — Accessible interfaces and consistent navigation.
+- Cloud & Digital Migration — Move records from spreadsheets and paper archives into cloud workflows.
+- Full Digital Ecosystem — Connect websites, ERP software and mobile apps.
+
+## Delivery and support
+
+AxomTech considers local workflows, languages and education boards in Assam. Institutions can start with selected modules and add more as needed. Support includes onboarding, staff training and maintenance.
+
+The [project process](https://axomtech.co.in/#process) has six stages — Discover, Plan, Design, Build, Deploy and Support.
+
+## Contact
+
+Use the [contact form](https://axomtech.co.in/contact) to request an education platform demo or describe a custom software project.
+
+- Email — contact@axomtech.co.in
+- Phone — +91 96786 32898
+- Location — Mangaldai Town, Assam, India
